@@ -1,0 +1,23 @@
+# Core LLM + orchestration
+crewai>=0.10.0
+langchain>=0.1.20
+langchain-openai>=0.1.3
+openai>=1.14.0
+
+# Web‑scraping & search
+beautifulsoup4>=4.12.3
+requests>=2.31.0
+selenium>=4.21.0
+tldextract>=5.1.2
+duckduckgo-search>=5.2.0          # optional fallback search tool
+
+# E‑mail discovery / verification
+dnspython>=2.4.2
+
+# App layer / dotenv helpers
+streamlit>=1.34.0                  # only needed if you keep the Streamlit UI
+python-dotenv>=1.0.1
+python-decouple>=3.8
+
+# Parsing & config
+PyYAML>=6.0.1
