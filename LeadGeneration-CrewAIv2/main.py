@@ -26,7 +26,8 @@ import streamlit.components.v1 as components
 
 from contextlib import redirect_stdout, redirect_stderr
 
-from datetime import datetime
+from datetime import datetime, timezone
+
 from pathlib import Path
 from dotenv import load_dotenv
 
@@ -39,6 +40,7 @@ from tasks import TaskFactory
 import utils as U
 import search_engine as SE
 import email_search as ES
+
 
 # ╭────────────────────────────────────────────────────────╮
 # │  SETUP                                                 │
@@ -101,7 +103,7 @@ with st.sidebar:
                 st.sidebar.download_button(
                     "⬇️ Download new CRM",
                     buf,
-                    file_name=f"new_crm_{datetime.utcnow():%Y%m%d%H%M}.xlsx",
+                    file_name=f"new_crm_{datetime.now(timezone.utc):%Y%m%d%H%M}.xlsx",
                     mime=
                     "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
                 )
@@ -240,7 +242,7 @@ if st.button("🚀 Run Lead Generation"):
             crm_df.at[idx, "Page Type"] = "Skipped: Forbidden or Invalid Page"
             crm_df.at[
                 idx,
-                "Timestamp Processed"] = datetime.utcnow().isoformat() + "Z"
+                "Timestamp Processed"] = datetime.now(timezone.utc).isoformat() + "Z"
             st.warning(f"Skipping URL due to forbidden or invalid page: {url}")
             continue  # Skip to the next URL
 
@@ -249,11 +251,11 @@ if st.button("🚀 Run Lead Generation"):
             st.warning(f"Skipping PDF URL: {url}")
             crm_df.at[
                 idx,
-                "Timestamp Processed"] = datetime.utcnow().isoformat() + "Z"
+                "Timestamp Processed"] = datetime.now(timezone.utc).isoformat() + "Z"
             crm_df.at[idx, "Page Type"] = "PDF_skipped"
             continue
 
-        now = datetime.utcnow().isoformat() + "Z"
+        now = datetime.now(timezone.utc).isoformat() + "Z"
 
         # per‐URL context
         ctx_url = {
