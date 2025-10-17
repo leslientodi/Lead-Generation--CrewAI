@@ -77,7 +77,7 @@ with st.sidebar:
 
     st.divider()
 
-    # --- CRM generation tool
+    # --- CRM generation  tool
     st.subheader("📝 CRM Generator")
     query_crm = st.text_input(
         "Search Query", value="sustainable farmland investment family office")
